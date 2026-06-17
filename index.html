@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КТ Академия — Обучающий портал Казахтелеком</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0057A8;--blue-dark:#003d78;--blue-light:#e8f0fb;
+  --orange:#F47920;--green:#28a745;--red:#dc3545;
+  --gray:#6c757d;--gray-light:#f8f9fa;--gray-border:#dee2e6;
+  --text:#212529;--text-light:#495057;
+  --radius:10px;--shadow:0 2px 12px rgba(0,0,0,.1);
+  --font:'Segoe UI',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:#fff;line-height:1.6}
+
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--orange);width:0%;z-index:9999;transition:width .1s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--blue);box-shadow:var(--shadow)}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{font-weight:700;color:var(--blue);font-size:1.1rem;white-space:nowrap;padding:12px 10px 12px 0;border-right:1px solid var(--gray-border);margin-right:6px}
+.nav-logo span{color:var(--orange)}
+.nav-link{white-space:nowrap;padding:10px 10px;font-size:.82rem;color:var(--text-light);text-decoration:none;border-radius:6px;transition:.2s;border-bottom:3px solid transparent}
+.nav-link:hover,.nav-link.active{color:var(--blue);border-bottom-color:var(--blue);background:var(--blue-light)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 60%,#1a6fc4 100%);color:#fff;padding:60px 20px 50px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:12px}
+.hero h1 span{color:#ffd166}
+.hero p{font-size:1.1rem;opacity:.9;max-width:640px;margin:0 auto 28px}
+.hero-stats{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.12);border-radius:var(--radius);padding:14px 22px;text-align:center}
+.stat-num{font-size:1.8rem;font-weight:800;color:#ffd166}
+.stat-label{font-size:.8rem;opacity:.85}
+
+/* CONTENT */
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* CHAPTER */
+.chapter{padding:60px 0;border-bottom:1px solid var(--gray-border)}
+.chapter:last-of-type{border-bottom:none}
+.chapter-header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
+.chapter-num{background:var(--blue);color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;flex-shrink:0}
+.chapter h2{font-size:clamp(1.3rem,3vw,1.8rem);color:var(--blue-dark)}
+.chapter h3{font-size:1.15rem;color:var(--blue-dark);margin:28px 0 12px;padding-left:12px;border-left:4px solid var(--orange)}
+p{margin-bottom:14px;color:var(--text-light)}
+
+/* CARDS GRID */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--gray-light);border-radius:var(--radius);padding:18px;border:1px solid var(--gray-border);transition:.2s}
+.card:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+.card-icon{font-size:1.8rem;margin-bottom:8px}
+.card h4{font-size:.95rem;color:var(--blue-dark);margin-bottom:6px}
+.card p{font-size:.85rem;margin:0}
+
+/* STEPS */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:12px;margin:20px 0}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--gray-light);border-radius:var(--radius);border:1px solid var(--gray-border)}
+.step::before{counter-increment:step;content:counter(step);background:var(--blue);color:#fff;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0}
+.step-text h4{font-size:.95rem;margin-bottom:4px;color:var(--blue-dark)}
+.step-text p{font-size:.85rem;margin:0}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{background:var(--blue);color:#fff;padding:10px 14px;text-align:left}
+td{padding:10px 14px;border-bottom:1px solid var(--gray-border)}
+tr:nth-child(even) td{background:var(--gray-light)}
+tr:hover td{background:var(--blue-light)}
+
+/* INFOGRAPHIC INTERACTIVE */
+.infograph{background:var(--blue-light);border:2px solid var(--blue);border-radius:var(--radius);padding:24px;margin:24px 0}
+.infograph-title{font-weight:700;color:var(--blue-dark);margin-bottom:16px;font-size:1rem}
+.infograph-items{display:flex;flex-wrap:wrap;gap:10px}
+.info-btn{background:#fff;border:2px solid var(--blue);color:var(--blue);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.85rem;font-family:var(--font);transition:.2s}
+.info-btn:hover,.info-btn.active{background:var(--blue);color:#fff}
+.info-detail{margin-top:16px;background:#fff;border-radius:8px;padding:16px;border-left:4px solid var(--orange);display:none;animation:fadeIn .3s}
+.info-detail.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.info-detail h4{color:var(--orange);margin-bottom:8px}
+.info-detail p{margin:0;font-size:.9rem}
+
+/* VIDEO GRID */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.video-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-border);box-shadow:var(--shadow);cursor:pointer;transition:.2s;background:#000}
+.video-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.video-thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
+.video-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);transition:.2s}
+.play-btn svg{width:52px;height:52px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.video-card:hover .play-btn{background:rgba(0,0,0,.5)}
+.video-info{background:#fff;padding:12px}
+.video-info h4{font-size:.88rem;color:var(--text);margin-bottom:4px;line-height:1.3}
+.video-info span{font-size:.78rem;color:var(--gray)}
+
+/* TABS */
+.tabs{margin:24px 0}
+.tab-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{padding:8px 16px;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:20px;cursor:pointer;font-size:.85rem;font-family:var(--font);transition:.2s}
+.tab-btn.active{background:var(--blue);color:#fff}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn .3s}
+
+/* TOPOLOGY SVG */
+.topo-svg{background:var(--gray-light);border-radius:var(--radius);border:1px solid var(--gray-border);padding:20px;overflow-x:auto}
+.topo-svg svg{max-width:100%;height:auto}
+
+/* QUIZ */
+.quiz{background:linear-gradient(135deg,#f0f7ff,#e8f4fd);border:2px solid var(--blue);border-radius:var(--radius);padding:28px;margin:30px 0}
+.quiz h3{color:var(--blue-dark);margin-bottom:20px;font-size:1.15rem;border:none;padding:0}
+.quiz-question{margin-bottom:24px}
+.quiz-question p{font-weight:600;color:var(--text);margin-bottom:12px;font-size:.95rem}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-option{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:2px solid var(--gray-border);border-radius:8px;cursor:pointer;transition:.2s;font-size:.9rem}
+.quiz-option:hover{border-color:var(--blue);background:var(--blue-light)}
+.quiz-option input{accent-color:var(--blue)}
+.quiz-option.correct{border-color:var(--green);background:#d4edda;color:#155724}
+.quiz-option.wrong{border-color:var(--red);background:#f8d7da;color:#721c24}
+.quiz-result{margin-top:16px;padding:14px;border-radius:8px;font-weight:600;display:none}
+.quiz-result.show{display:block}
+.quiz-result.pass{background:#d4edda;color:#155724;border:1px solid var(--green)}
+.quiz-result.fail{background:#f8d7da;color:#721c24;border:1px solid var(--red)}
+.quiz-btn{background:var(--blue);color:#fff;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;font-size:.95rem;font-family:var(--font);font-weight:600;margin-top:16px;transition:.2s}
+.quiz-btn:hover{background:var(--blue-dark)}
+.quiz-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* NORM BOX */
+.norm-box{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:14px 18px;margin:16px 0;font-size:.9rem}
+.norm-box strong{color:#856404}
+
+/* ALERT */
+.alert{padding:14px 18px;border-radius:8px;margin:16px 0;font-size:.9rem}
+.alert-info{background:#cce5ff;border:1px solid #b8daff;color:#004085}
+.alert-warn{background:#fff3cd;border:1px solid #ffc107;color:#856404}
+.alert-success{background:#d4edda;border:1px solid #c3e6cb;color:#155724}
+
+/* GLOSSARY */
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:20px 0}
+.gloss-item{background:var(--gray-light);border-radius:var(--radius);padding:16px;border-left:4px solid var(--blue)}
+.gloss-item h4{color:var(--blue);font-size:1rem;margin-bottom:6px}
+.gloss-item .full{font-size:.8rem;color:var(--gray);margin-bottom:6px}
+.gloss-item p{font-size:.87rem;margin:0}
+
+/* FOOTER */
+footer{background:var(--blue-dark);color:rgba(255,255,255,.8);text-align:center;padding:30px 20px;font-size:.85rem}
+footer strong{color:#fff}
+footer a{color:#ffd166;text-decoration:none}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;margin-left:8px}
+.badge-blue{background:var(--blue);color:#fff}
+.badge-orange{background:var(--orange);color:#fff}
+
+/* HIGHLIGHT LIST */
+ul.hl,ol.hl{padding-left:0;list-style:none;margin:14px 0}
+ul.hl li{padding:6px 0 6px 22px;position:relative;font-size:.9rem;color:var(--text-light);border-bottom:1px solid var(--gray-border)}
+ul.hl li:last-child{border:none}
+ul.hl li::before{content:"▸";position:absolute;left:0;color:var(--orange);font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero{padding:40px 16px 36px}
+  .chapter{padding:40px 0}
+  .nav-logo{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">КТ <span>Академия</span></div>
+    <a class="nav-link" href="#c1">1. Оптика</a>
+    <a class="nav-link" href="#c2">2. Монтаж</a>
+    <a class="nav-link" href="#c3">3. Камеры</a>
+    <a class="nav-link" href="#c4">4. GPON</a>
+    <a class="nav-link" href="#c5">5. Топологии</a>
+    <a class="nav-link" href="#glossary">Словарь</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>КТ <span>Академия</span></h1>
+  <p>Обучающий портал для новых технических сотрудников АО «Казахтелеком» — всё о строительстве телекоммуникационных сетей</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Глав курса</div></div>
+    <div class="stat"><div class="stat-num">18+</div><div class="stat-label">Видеоуроков</div></div>
+    <div class="stat"><div class="stat-num">4–6</div><div class="stat-label">Недель адаптации</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Мини-теста</div></div>
+  </div>
+</div>
+
+<main class="container">
+
+<!-- ===================== ГЛАВА 1 ===================== -->
+<div class="chapter" id="c1">
+  <div class="chapter-header">
+    <div class="chapter-num">1</div>
+    <h2>Прокладка оптоволокна <span class="badge badge-blue">Тест</span></h2>
+  </div>
+
+  <p>Волоконно-оптическая линия связи (ВОЛС) — основа инфраструктуры Казахтелеком. Оптическое волокно передаёт данные со скоростью до 100 Гбит/с на расстояние сотни километров без усилителей, что делает его незаменимым для магистральных и городских сетей.</p>
+
+  <h3>Полный цикл строительства ВОЛС (6 этапов)</h3>
+  <div class="steps">
+    <div class="step"><div class="step-text"><h4>Проектирование трассы</h4><p>Геодезическая съёмка, выбор маршрута, согласование с городскими службами, получение разрешений на земляные работы.</p></div></div>
+    <div class="step"><div class="step-text"><h4>Земляные работы</h4><p>Рытьё траншеи (глубина ≥ 0,7 м под дорогами — 1,2 м) или горизонтально-направленное бурение (ГНБ) под препятствиями.</p></div></div>
+    <div class="step"><div class="step-text"><h4>Прокладка кабеля</h4><p>Укладка в траншею с запасом 10–15 см на 1 м трассы или протяжка через микротрубку при ГНБ. Формирование петель у муфт (запас ≥ 5 м).</p></div></div>
+    <div class="step"><div class="step-text"><h4>Сварка волокон</h4><p>Сварка с помощью сварочного аппарата. Норма затухания на сварном соединении: ≤ 0,1 дБ. Сварные соединения защищаются термоусадочными гильзами.</p></div></div>
+    <div class="step"><div class="step-text"><h4>Монтаж муфт и кроссов</h4><p>Установка оптических муфт (герметичных или тупиковых), укладка в кассеты, монтаж ОРШ (оптический распределительный шкаф).</p></div></div>
+    <div class="step"><div class="step-text"><h4>OTDR-измерения и приёмка</h4><p>Измерение рефлектометром (OTDR) каждого волокна. Проверка: общее затухание, потери на сварках и разъёмах, длина трассы. Оформление паспорта линии.</p></div></div>
+  </div>
+
+  <h3>Анатомия оптического кабеля</h3>
+  <div class="infograph">
+    <div class="infograph-title">🔍 Нажмите на элемент кабеля для подробного описания:</div>
+    <div class="infograph-items">
+      <button class="info-btn" onclick="showInfo('c1','core','Световодное ядро (Core)','Стеклянная нить диаметром 8–10 мкм (SM) или 50/62,5 мкм (MM). Именно по ядру распространяется световой сигнал. Изготовлено из сверхчистого кварцевого стекла с показателем преломления выше, чем у оболочки.')">Ядро</button>
+      <button class="info-btn" onclick="showInfo('c1','clad','Оптическая оболочка (Cladding)','Стеклянный слой диаметром 125 мкм. Показатель преломления меньше, чем у ядра — это создаёт эффект полного внутреннего отражения: свет не выходит за пределы ядра.')">Оболочка</button>
+      <button class="info-btn" onclick="showInfo('c1','coat','Защитное покрытие (Coating)','Акрилатный слой диаметром 250 мкм. Защищает волокно от механических повреждений и влаги. Цветовая маркировка позволяет идентифицировать волокна в многоволоконном кабеле.')">Покрытие</button>
+      <button class="info-btn" onclick="showInfo('c1','buf','Буфер (Buffer)','Свободный буфер: волокна свободно лежат в трубке, заполненной гидрофобным гелем (защита от влаги). Плотный буфер: акрилат нанесён на волокно — используется во внутренних патч-кордах.')">Буфер</button>
+      <button class="info-btn" onclick="showInfo('c1','str','Силовой элемент (Strength Member)','Стеклопластиковый пруток (FRP) или стальной трос в центре кабеля. Воспринимает механические нагрузки на растяжение при прокладке, не позволяя передавать нагрузку на волокна.')">Силовой элемент</button>
+      <button class="info-btn" onclick="showInfo('c1','sheath','Наружная оболочка (Sheath)','ПЭ или ПВХ оболочка. Для подземной прокладки — полиэтилен (PE), стойкий к влаге. Для помещений — LSZH (без галогенов, не выделяет токсичный дым при горении).')">Оболочка кабеля</button>
+    </div>
+    <div class="info-detail" id="c1-detail">
+      <h4 id="c1-detail-title"></h4>
+      <p id="c1-detail-text"></p>
+    </div>
+  </div>
+
+  <h3>Способы прокладки: траншея vs ГНБ</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Параметр</th><th>Траншея</th><th>ГНБ (горизонтальное бурение)</th></tr>
+      <tr><td>Применение</td><td>Открытые участки, поля, обочины</td><td>Под дорогами, реками, зданиями</td></tr>
+      <tr><td>Глубина</td><td>0,7–1,2 м</td><td>2–5 м под препятствием</td></tr>
+      <tr><td>Скорость</td><td>200–500 м/день</td><td>50–200 м/день</td></tr>
+      <tr><td>Стоимость</td><td>Низкая</td><td>В 3–5 раз выше траншеи</td></tr>
+      <tr><td>Вскрытие асфальта</td><td>Требуется</td><td>Не требуется</td></tr>
+      <tr><td>Риск повреждения коммуникаций</td><td>Средний</td><td>Низкий при наличии схем</td></tr>
+    </table>
+  </div>
+
+  <div class="norm-box">
+    <strong>📐 Ключевые нормы ВОЛС:</strong><br>
+    Глубина траншеи: ≥ 0,7 м (под дорогами ≥ 1,2 м) · Потери сварки: ≤ 0,1 дБ · Потери разъёма: ≤ 0,5 дБ · Запас кабеля у муфты: ≥ 5 м · Радиус изгиба: ≥ 20D (где D — диаметр кабеля)
+  </div>
+
+  <h3>Видеоуроки</h3>
+  <div class="videos">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=0MwMkBET_5I')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/0MwMkBET_5I/hqdefault.jpg" alt="Прокладка оптики" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Прокладка оптики в траншею</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=WKe3oXkuSYA')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/WKe3oXkuSYA/hqdefault.jpg" alt="ГНБ" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>ГНБ — горизонтальное бурение</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=bJHXxB3SCUM')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/bJHXxB3SCUM/hqdefault.jpg" alt="Сварка волокон" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Сварка оптических волокон</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=en7Dp4jO5Vs')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/en7Dp4jO5Vs/hqdefault.jpg" alt="OTDR" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>OTDR-измерения линии</h4><span>▶ YouTube</span></div>
+    </div>
+  </div>
+
+  <!-- ТЕСТ 1 -->
+  <div class="quiz" id="quiz1">
+    <h3>🧠 Мини-тест: Прокладка оптоволокна</h3>
+    <div class="quiz-question" id="q1">
+      <p>1. Какова допустимая норма потерь на сварном соединении оптических волокон?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="q1" value="a"> ≤ 1,0 дБ</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="b"> ≤ 0,1 дБ</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="c"> ≤ 0,5 дБ</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="d"> ≤ 3,0 дБ</label>
+      </div>
+    </div>
+    <div class="quiz-question" id="q2">
+      <p>2. Какой минимальный запас кабеля необходимо оставлять у каждой муфты?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="q2" value="a"> 1 м</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="b"> 10 м</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="c"> 5 м</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="d"> 0,5 м</label>
+      </div>
+    </div>
+    <div class="quiz-question" id="q3">
+      <p>3. Какой метод прокладки оптики применяется под автомобильными дорогами без вскрытия асфальта?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="q3" value="a"> Траншейный метод</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="b"> ГНБ (горизонтально-направленное бурение)</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="c"> Воздушная подвеска</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="d"> Укладка в лотки</label>
+      </div>
+    </div>
+    <button class="quiz-btn" onclick="checkQuiz('quiz1',{q1:'b',q2:'c',q3:'b'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz1-result"></div>
+  </div>
+</div>
+
+<!-- ===================== ГЛАВА 2 ===================== -->
+<div class="chapter" id="c2">
+  <div class="chapter-header">
+    <div class="chapter-num">2</div>
+    <h2>Монтаж и коммутация</h2>
+  </div>
+
+  <p>Серверная комната (узловой центр) — сердце телекоммуникационного узла. Правильный монтаж оборудования в стойки, грамотная коммутация патч-панелей и понимание роли каждого устройства — ключевые навыки монтажника и инженера КТ.</p>
+
+  <h3>Устройство серверной стойки 19"</h3>
+  <div class="infograph">
+    <div class="infograph-title">🖥️ Нажмите на оборудование для описания:</div>
+    <div class="infograph-items">
+      <button class="info-btn" onclick="showInfo('c2','olt','OLT (Optical Line Terminal)','Оптический линейный терминал — главное оборудование GPON. Устанавливается на АТС или в узловом центре. Каждый PON-порт обслуживает до 64–128 абонентов через сплиттеры. Пример: Huawei MA5608T, ZTE C300.')">OLT</button>
+      <button class="info-btn" onclick="showInfo('c2','sw','Коммутаторы L2/L3','L2-коммутатор работает на уровне MAC-адресов (VLAN, STP). L3-коммутатор добавляет маршрутизацию IP-пакетов (OSPF, статические маршруты). В сети КТ: L2 — на уровне доступа, L3 — на уровне агрегации.')">Коммутаторы</button>
+      <button class="info-btn" onclick="showInfo('c2','pp','Патч-панели','Пассивный элемент для организации кабелей. Оптические патч-панели (ODF): соединяют магистральный кабель с оборудованием через пигтейлы. Медные (Cat5e/6): для UTP-коммутации. Маркировка — обязательна (порт, направление, VLAN).')">Патч-панели</button>
+      <button class="info-btn" onclick="showInfo('c2','sfp','SFP-трансиверы','Small Form-factor Pluggable — сменные модули для оптических портов. 1G SFP, 10G SFP+, 25G SFP28, 100G QSFP28. Разъёмы: LC (двойной для дуплекса) или SC. Длина волны: 1310 нм (SM до 10 км), 1550 нм (SM до 80 км), 850 нм (MM до 550 м).')">SFP-модули</button>
+      <button class="info-btn" onclick="showInfo('c2','ups','ИБП / PDU','ИБП (источник бесперебойного питания) защищает оборудование от отключения электроэнергии. Аккумуляторы обеспечивают работу 15–60 минут. PDU (Power Distribution Unit) — силовая планка в стойке, распределяет питание по устройствам. Мониторинг тока и напряжения — обязателен.')">ИБП / PDU</button>
+    </div>
+    <div class="info-detail" id="c2-detail">
+      <h4 id="c2-detail-title"></h4>
+      <p id="c2-detail-text"></p>
+    </div>
+  </div>
+
+  <h3>SFP-трансиверы: типы и применение</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Тип</th><th>Скорость</th><th>Разъём</th><th>Дальность</th><th>Применение в КТ</th></tr>
+      <tr><td>SFP</td><td>1 Гбит/с</td><td>LC duplex</td><td>до 80 км</td><td>Доступ, агрегация</td></tr>
+      <tr><td>SFP+</td><td>10 Гбит/с</td><td>LC duplex</td><td>до 80 км</td><td>Агрегация, Metro</td></tr>
+      <tr><td>SFP28</td><td>25 Гбит/с</td><td>LC duplex</td><td>до 10 км</td><td>ЦОД, магистраль</td></tr>
+      <tr><td>QSFP28</td><td>100 Гбит/с</td><td>MPO</td><td>до 10 км</td><td>Core, DWDM узлы</td></tr>
+      <tr><td>GPON SFP</td><td>2,5/1,25 Гбит/с</td><td>SC/APC</td><td>до 20 км</td><td>PON-порты OLT</td></tr>
+    </table>
+  </div>
+
+  <h3>Правила монтажа в стойку</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">📏</div><h4>Единицы измерения (U)</h4><p>1U = 44,45 мм. Стойка 42U — стандарт. Оборудование устанавливается снизу вверх: тяжёлое (ИБП) внизу, лёгкое (патч-панели) наверху.</p></div>
+    <div class="card"><div class="card-icon">🌡️</div><h4>Охлаждение</h4><p>Принцип «холодный/горячий коридор». Воздух забирается спереди (холодный коридор), выходит сзади. Кондиционирование — обязательно при мощности > 1 кВт.</p></div>
+    <div class="card"><div class="card-icon">🔌</div><h4>Кабель-менеджмент</h4><p>Все кабели укладываются в вертикальные и горизонтальные органайзеры. Оптика — через патч-панели с радиусом изгиба ≥ 30 мм. Маркировка обоих концов.</p></div>
+    <div class="card"><div class="card-icon">⚡</div><h4>Заземление</h4><p>Шина заземления в стойке обязательна. Все металлические элементы соединены с шиной медным проводником ≥ 4 мм². Сопротивление заземления ≤ 4 Ом.</p></div>
+  </div>
+
+  <h3>Видеоуроки</h3>
+  <div class="videos">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=d2Y44Q3awn4')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/d2Y44Q3awn4/hqdefault.jpg" alt="Монтаж в стойку" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Монтаж оборудования в стойку 19"</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=SmQ5K-sG8_c')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/SmQ5K-sG8_c/hqdefault.jpg" alt="Патч-панели" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Оптические патч-панели и кроссировка</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=MsTQ4NCnjVk')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/MsTQ4NCnjVk/hqdefault.jpg" alt="SFP" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>SFP-модули: установка и совместимость</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=XS-QL8UPBmQ')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/XS-QL8UPBmQ/hqdefault.jpg" alt="СКС" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Структурированные кабельные системы (СКС)</h4><span>▶ YouTube</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ГЛАВА 3 ===================== -->
+<div class="chapter" id="c3">
+  <div class="chapter-header">
+    <div class="chapter-num">3</div>
+    <h2>Камеры видеонаблюдения</h2>
+  </div>
+
+  <p>Системы IP-видеонаблюдения — один из ключевых продуктов Казахтелеком для B2B и B2G клиентов. Монтажник должен знать типы камер, схему подключения, особенности питания PoE и ограничения по длине кабеля.</p>
+
+  <h3>Типы IP-камер</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">📷</div><h4>Купольная (Dome)</h4><p>Монтируется на потолок. Компактный корпус, незаметна. Применение: торговые залы, коридоры, парковки. Угол обзора: 90–180°.</p></div>
+    <div class="card"><div class="card-icon">🔭</div><h4>Цилиндрическая (Bullet)</h4><p>Монтируется на стену/кронштейн. Видна, имеет эффект устрашения. Уличная с козырьком. Дальность: до 50 м ИК-подсветки.</p></div>
+    <div class="card"><div class="card-icon">🔄</div><h4>PTZ (Pan-Tilt-Zoom)</h4><p>Поворотная камера: горизонт ±180°, наклон ±90°, зум до 32x. Управляется с NVR или пульта. Применение: периметр, стадионы, дороги.</p></div>
+    <div class="card"><div class="card-icon">🌐</div><h4>Панорамная (Fisheye)</h4><p>Объектив «рыбий глаз», угол 180–360°. Одна камера заменяет несколько купольных. Требует программной деформации изображения в NVR.</p></div>
+  </div>
+
+  <h3>Питание камер: PoE vs отдельное питание</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Стандарт</th><th>Мощность</th><th>Применение</th></tr>
+      <tr><td>PoE 802.3af</td><td>до 15,4 Вт</td><td>Обычные IP-камеры, VoIP-телефоны</td></tr>
+      <tr><td>PoE+ 802.3at</td><td>до 30 Вт</td><td>PTZ-камеры, точки доступа Wi-Fi</td></tr>
+      <tr><td>PoE++ 802.3bt</td><td>до 90 Вт</td><td>Мощные PTZ, тонкие клиенты</td></tr>
+      <tr><td>12V DC</td><td>—</td><td>Аналоговые и некоторые IP-камеры</td></tr>
+      <tr><td>24V AC</td><td>—</td><td>Профессиональные PTZ</td></tr>
+    </table>
+  </div>
+
+  <h3>Схема подключения системы видеонаблюдения</h3>
+  <div class="infograph">
+    <div class="infograph-title">📡 Нажмите на элемент схемы для описания:</div>
+    <div class="infograph-items">
+      <button class="info-btn" onclick="showInfo('c3','cam','IP-камера','Захватывает видео и кодирует его в H.264/H.265. Передаёт поток по IP через порт RJ-45 (UTP Cat5e/6). Максимальное расстояние до свитча — 100 м по UTP. Настройка: IP-адрес, логин/пароль, FPS, разрешение, ИК-подсветка.')">IP-камера</button>
+      <button class="info-btn" onclick="showInfo('c3','poe','PoE-коммутатор','Подаёт питание по витой паре одновременно с данными. Проверить: суммарная мощность PoE коммутатора должна быть выше суммы мощностей всех подключённых камер. Пример: 8 камер × 15 Вт = 120 Вт → нужен свитч с PoE Budget ≥ 120 Вт.')">PoE-свитч</button>
+      <button class="info-btn" onclick="showInfo('c3','nvr','NVR (Network Video Recorder)','Сетевой видеорегистратор. Записывает потоки от IP-камер на HDD. Поддерживает ONVIF, H.265, детекцию движения, аналитику. Расчёт хранилища: 1 камера 1080p @ 15 fps H.265 ≈ 25–40 ГБ/сутки.')">NVR</button>
+      <button class="info-btn" onclick="showInfo('c3','mc','Медиаконвертер','При расстоянии > 100 м применяется медиаконвертер UTP→оптика. Пара конвертеров + оптический кабель позволяют передать сигнал до 20 км (SM) или 550 м (MM). Питание конвертеров — от сети или PoE.')">Медиаконвертер</button>
+      <button class="info-btn" onclick="showInfo('c3','onvif','Протокол ONVIF','Open Network Video Interface Forum — открытый стандарт для IP-видеонаблюдения. Позволяет подключать камеры разных производителей (Hikvision, Dahua, Axis) к одному NVR. Профили: S (стриминг), G (запись), T (аналитика).')">ONVIF</button>
+    </div>
+    <div class="info-detail" id="c3-detail">
+      <h4 id="c3-detail-title"></h4>
+      <p id="c3-detail-text"></p>
+    </div>
+  </div>
+
+  <div class="alert alert-warn">
+    ⚠️ <strong>Важно:</strong> Максимальная длина кабеля UTP Cat5e/6 от PoE-коммутатора до камеры — 100 м. При большем расстоянии используйте медиаконвертер + одномодовую оптику (до 20 км) или активный удлинитель PoE (до 250 м, но со снижением скорости).
+  </div>
+
+  <h3>Видеоуроки</h3>
+  <div class="videos">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=FnlM-zz0yis')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/FnlM-zz0yis/hqdefault.jpg" alt="Камера монтаж" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Монтаж уличной IP-камеры</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=8nbE2gXD0Gc')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/8nbE2gXD0Gc/hqdefault.jpg" alt="NVR настройка" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Настройка NVR и добавление камер</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=RwMPLDrLs3Q')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/RwMPLDrLs3Q/hqdefault.jpg" alt="PTZ" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>PTZ-камеры: управление и настройка</h4><span>▶ YouTube</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ГЛАВА 4 ===================== -->
+<div class="chapter" id="c4">
+  <div class="chapter-header">
+    <div class="chapter-num">4</div>
+    <h2>Переход с меди на оптику — GPON <span class="badge badge-orange">Тест</span></h2>
+  </div>
+
+  <p>GPON (Gigabit Passive Optical Network) — технология пассивных оптических сетей, которая заменяет устаревшие медные xDSL-линии. Казахтелеком активно переходит на GPON при строительстве FTTH (Fiber to the Home) — оптики до квартиры абонента.</p>
+
+  <h3>xDSL vs GPON: сравнение</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Параметр</th><th>xDSL (медь)</th><th>GPON (оптика)</th></tr>
+      <tr><td>Среда передачи</td><td>Витая пара (медь)</td><td>Оптическое волокно</td></tr>
+      <tr><td>Скорость вниз</td><td>до 100 Мбит/с (VDSL2)</td><td>до 2,5 Гбит/с</td></tr>
+      <tr><td>Скорость вверх</td><td>до 50 Мбит/с</td><td>до 1,25 Гбит/с</td></tr>
+      <tr><td>Дальность</td><td>до 1 км (VDSL2)</td><td>до 20 км</td></tr>
+      <tr><td>Число абонентов на порт</td><td>1</td><td>до 64–128</td></tr>
+      <tr><td>Активное оборудование в сети</td><td>Да (DSLAM)</td><td>Нет (пассивные сплиттеры)</td></tr>
+      <tr><td>Затухание в линии</td><td>высокое</td><td>минимальное</td></tr>
+    </table>
+  </div>
+
+  <h3>Архитектура GPON</h3>
+  <div class="infograph">
+    <div class="infograph-title">🌐 Нажмите на элемент архитектуры GPON:</div>
+    <div class="infograph-items">
+      <button class="info-btn" onclick="showInfo('c4','olt','OLT (на АТС)','Optical Line Terminal. Устанавливается в узловом центре или на АТС. Содержит PON-платы с портами. Каждый порт — один PON-сегмент. Управляет авторизацией ONT, распределением полосы (DBA), измерением уровня сигнала.')">OLT</button>
+      <button class="info-btn" onclick="showInfo('c4','split','Пассивный сплиттер','Оптический разветвитель без питания. Делит сигнал на несколько волокон. Типы: 1:2, 1:4, 1:8, 1:16, 1:32, 1:64. Каскадирование: OLT → сплиттер 1:8 → 8 сплиттеров 1:8 = 64 абонента на один PON-порт. Устанавливается в ОРШ или в подъездном боксе.')">Сплиттер</button>
+      <button class="info-btn" onclick="showInfo('c4','drop','Дроп-кабель','Последняя миля от ОРШ до квартиры абонента. Тонкий плоский кабель (Flat Drop) или круглый с силовым элементом. Прокладывается по фасаду здания, через кабельные каналы. Разъём у абонента: SC/APC (зелёный, угол 8°).')">Дроп-кабель</button>
+      <button class="info-btn" onclick="showInfo('c4','ont','ONT у абонента','Optical Network Terminal. Устанавливается в квартире. Порты: 1–4 × LAN (RJ-45), Wi-Fi, 1–2 × POTS (телефон), IPTV. Авторизация: по серийному номеру (SN) или LOID. Норма уровня сигнала: от -8 до -28 дБм.')">ONT</button>
+    </div>
+    <div class="info-detail" id="c4-detail">
+      <h4 id="c4-detail-title"></h4>
+      <p id="c4-detail-text"></p>
+    </div>
+  </div>
+
+  <h3>Расчёт ёмкости PON</h3>
+  <div class="alert alert-info">
+    📊 <strong>Пример расчёта:</strong><br>
+    1 порт OLT × сплиттер 1:8 (в ОРШ) × сплиттер 1:8 (в подъезде) = <strong>64 абонента</strong> на 1 PON-порт.<br>
+    При использовании 1:64 одного уровня: также 64 абонента. Максимум по стандарту GPON: <strong>128 абонентов</strong> (1:128 split ratio), но практически используют 1:64 для сохранения качества сигнала.
+  </div>
+
+  <h3>Авторизация ONT</h3>
+  <div class="steps">
+    <div class="step"><div class="step-text"><h4>Физическое подключение</h4><p>Подключить дроп-кабель к порту PON (SC/APC) на ONT. Убедиться, что разъём SC/APC (зелёный) не перепутан с SC/UPC (синий) — потери вырастут с 0,3 до 3+ дБ.</p></div></div>
+    <div class="step"><div class="step-text"><h4>Проверка уровня сигнала</h4><p>На ONT должен светиться индикатор PON. Уровень оптического сигнала: норма от -8 до -28 дБм. Ниже -28 дБм — сигнал слабый, проверить сплиттеры и коннекторы.</p></div></div>
+    <div class="step"><div class="step-text"><h4>Авторизация на OLT</h4><p>На OLT появится неавторизованный ONT. Инженер вводит SN (серийный номер, 8 символов, напр. ZTEG12345678) или LOID (логический ID) и привязывает к нужному сервисному профилю (VLAN, скорость).</p></div></div>
+    <div class="step"><div class="step-text"><h4>Проверка сервисов</h4><p>После авторизации ONT получает IP-адрес от BRAS (PPPoE) или DHCP. Проверить интернет, телефонию (если есть), IPTV. Зафиксировать SN и адрес в биллинге.</p></div></div>
+  </div>
+
+  <h3>Видеоуроки</h3>
+  <div class="videos">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=qVPxbGaB3zk')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/qVPxbGaB3zk/hqdefault.jpg" alt="GPON принцип" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Принцип работы GPON</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=JOCL_BYhBP8')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/JOCL_BYhBP8/hqdefault.jpg" alt="ONT установка" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Установка и авторизация ONT</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=8v_4H4cXiAA')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/8v_4H4cXiAA/hqdefault.jpg" alt="FTTH прокладка" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Прокладка FTTH-кабеля в здании</h4><span>▶ YouTube</span></div>
+    </div>
+  </div>
+
+  <!-- ТЕСТ 2 -->
+  <div class="quiz" id="quiz2">
+    <h3>🧠 Мини-тест: GPON и подключение абонентов</h3>
+    <div class="quiz-question">
+      <p>1. Какой тип разъёма используется для подключения дроп-кабеля к ONT?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="qg1" value="a"> SC/UPC (синий)</label>
+        <label class="quiz-option"><input type="radio" name="qg1" value="b"> SC/APC (зелёный)</label>
+        <label class="quiz-option"><input type="radio" name="qg1" value="c"> LC/UPC</label>
+        <label class="quiz-option"><input type="radio" name="qg1" value="d"> FC/PC</label>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <p>2. Каков нормальный диапазон уровня оптического сигнала на ONT?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="qg2" value="a"> от 0 до -8 дБм</label>
+        <label class="quiz-option"><input type="radio" name="qg2" value="b"> от -8 до -28 дБм</label>
+        <label class="quiz-option"><input type="radio" name="qg2" value="c"> от -30 до -40 дБм</label>
+        <label class="quiz-option"><input type="radio" name="qg2" value="d"> от +3 до +10 дБм</label>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <p>3. Сколько абонентов максимально обслуживает 1 PON-порт OLT при каскаде сплиттеров 1:8 × 1:8?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="qg3" value="a"> 16</label>
+        <label class="quiz-option"><input type="radio" name="qg3" value="b"> 32</label>
+        <label class="quiz-option"><input type="radio" name="qg3" value="c"> 64</label>
+        <label class="quiz-option"><input type="radio" name="qg3" value="d"> 256</label>
+      </div>
+    </div>
+    <div class="quiz-question">
+      <p>4. Что такое пассивный сплиттер?</p>
+      <div class="quiz-options">
+        <label class="quiz-option"><input type="radio" name="qg4" value="a"> Активное устройство с усилителем сигнала</label>
+        <label class="quiz-option"><input type="radio" name="qg4" value="b"> Оптический разветвитель без источника питания</label>
+        <label class="quiz-option"><input type="radio" name="qg4" value="c"> Коммутатор для GPON-сетей</label>
+        <label class="quiz-option"><input type="radio" name="qg4" value="d"> Конвертер медь-оптика</label>
+      </div>
+    </div>
+    <button class="quiz-btn" onclick="checkQuiz('quiz2',{qg1:'b',qg2:'b',qg3:'c',qg4:'b'})">Проверить ответы</button>
+    <div class="quiz-result" id="quiz2-result"></div>
+  </div>
+</div>
+
+<!-- ===================== ГЛАВА 5 ===================== -->
+<div class="chapter" id="c5">
+  <div class="chapter-header">
+    <div class="chapter-num">5</div>
+    <h2>Схемы и топологии сети</h2>
+  </div>
+
+  <p>Сеть Казахтелеком охватывает всю территорию Казахстана и имеет международные точки присутствия. Понимание иерархии уровней и топологий — основа для инженеров, планирующих и эксплуатирующих сеть.</p>
+
+  <h3>Основные топологии</h3>
+  <div class="tabs">
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('topo','ring')">Кольцо (Ring)</button>
+      <button class="tab-btn" onclick="showTab('topo','star')">Звезда (Star)</button>
+      <button class="tab-btn" onclick="showTab('topo','pon')">PON-дерево</button>
+    </div>
+
+    <div class="tab-content active" id="topo-ring">
+      <div class="topo-svg">
+        <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="max-width:500px">
+          <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0057A8"/></marker></defs>
+          <!-- Ring nodes -->
+          <circle cx="250" cy="40" r="28" fill="#0057A8" stroke="#fff" stroke-width="2"/>
+          <text x="250" y="45" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI">Узел A</text>
+          <circle cx="420" cy="140" r="28" fill="#0057A8" stroke="#fff" stroke-width="2"/>
+          <text x="420" y="145" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI">Узел B</text>
+          <circle cx="340" cy="230" r="28" fill="#0057A8" stroke="#fff" stroke-width="2"/>
+          <text x="340" y="235" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI">Узел C</text>
+          <circle cx="160" cy="230" r="28" fill="#0057A8" stroke="#fff" stroke-width="2"/>
+          <text x="160" y="235" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI">Узел D</text>
+          <circle cx="80" cy="140" r="28" fill="#0057A8" stroke="#fff" stroke-width="2"/>
+          <text x="80" y="145" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI">Узел E</text>
+          <!-- Lines -->
+          <line x1="272" y1="56" x2="398" y2="124" stroke="#0057A8" stroke-width="2.5" marker-end="url(#ar)"/>
+          <line x1="400" y1="162" x2="362" y2="210" stroke="#0057A8" stroke-width="2.5" marker-end="url(#ar)"/>
+          <line x1="318" y1="230" x2="188" y2="230" stroke="#0057A8" stroke-width="2.5" marker-end="url(#ar)"/>
+          <line x1="140" y1="210" x2="100" y2="162" stroke="#0057A8" stroke-width="2.5" marker-end="url(#ar)"/>
+          <line x1="100" y1="118" x2="228" y2="56" stroke="#0057A8" stroke-width="2.5" marker-end="url(#ar)"/>
+          <text x="250" y="145" text-anchor="middle" fill="#F47920" font-size="13" font-weight="bold" font-family="Segoe UI">КОЛЬЦО</text>
+          <text x="250" y="163" text-anchor="middle" fill="#495057" font-size="10" font-family="Segoe UI">Резервирование: при обрыве</text>
+          <text x="250" y="177" text-anchor="middle" fill="#495057" font-size="10" font-family="Segoe UI">трафик идёт в обратном направлении</text>
+        </svg>
+      </div>
+      <div class="alert alert-info" style="margin-top:12px">
+        <strong>Кольцевая топология</strong> применяется на магистральном уровне (Backbone) и Metro Core. Протоколы защиты: SDH/SONET (50 мс переключение), ERPS (G.8032), RSTP. При обрыве одного участка связь восстанавливается по резервному пути.
+      </div>
+    </div>
+
+    <div class="tab-content" id="topo-star">
+      <div class="topo-svg">
+        <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="max-width:500px">
+          <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0057A8"/></marker></defs>
+          <!-- Center -->
+          <rect x="205" y="95" width="90" height="50" rx="10" fill="#0057A8"/>
+          <text x="250" y="117" text-anchor="middle" fill="#fff" font-size="11" font-family="Segoe UI" font-weight="bold">Агрегация</text>
+          <text x="250" y="133" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">L3 Switch</text>
+          <!-- Endpoints -->
+          <rect x="30" y="20" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="70" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 1</text>
+          <rect x="210" y="20" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="250" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 2</text>
+          <rect x="390" y="20" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="430" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 3</text>
+          <rect x="30" y="195" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="70" y="219" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 4</text>
+          <rect x="210" y="195" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="250" y="219" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 5</text>
+          <rect x="390" y="195" width="80" height="38" rx="8" fill="#28a745"/>
+          <text x="430" y="219" text-anchor="middle" fill="#fff" font-size="10" font-family="Segoe UI">Дом 6</text>
+          <!-- Lines -->
+          <line x1="110" y1="39" x2="205" y2="108" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="250" y1="58" x2="250" y2="95" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="390" y1="39" x2="295" y2="108" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="110" y1="195" x2="205" y2="142" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="250" y1="195" x2="250" y2="145" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+          <line x1="390" y1="195" x2="295" y2="142" stroke="#0057A8" stroke-width="2" marker-end="url(#ar2)"/>
+        </svg>
+      </div>
+      <div class="alert alert-info" style="margin-top:12px">
+        <strong>Топология «Звезда»</strong> применяется на уровне доступа. Каждый дом подключён к коммутатору агрегации отдельным волокном. Отказ одного узла не влияет на остальных. Легко масштабировать: добавляем новый порт на агрегационный свитч.
+      </div>
+    </div>
+
+    <div class="tab-content" id="topo-pon">
+      <div class="topo-svg">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="max-width:500px">
+          <!-- OLT -->
+          <rect x="200" y="10" width="100" height="44" rx="8" fill="#003d78"/>
+          <text x="250" y="29" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Segoe UI">OLT</text>
+          <text x="250" y="46" text-anchor="middle" fill="#ffd166" font-size="10" font-family="Segoe UI">PON-порт</text>
+          <!-- Splitter 1 -->
+          <rect x="195" y="85" width="110" height="36" rx="8" fill="#F47920"/>
+          <text x="250" y="100" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Segoe UI">Сплиттер 1:4</text>
+          <text x="250" y="114" text-anchor="middle" fill="#fff" font-size="9" font-family="Segoe UI">(в ОРШ)</text>
+          <line x1="250" y1="54" x2="250" y2="85" stroke="#0057A8" stroke-width="2.5"/>
+          <!-- 4 branches -->
+          <line x1="250" y1="121" x2="80" y2="165" stroke="#0057A8" stroke-width="2"/>
+          <line x1="250" y1="121" x2="185" y2="165" stroke="#0057A8" stroke-width="2"/>
+          <line x1="250" y1="121" x2="315" y2="165" stroke="#0057A8" stroke-width="2"/>
+          <line x1="250" y1="121" x2="420" y2="165" stroke="#0057A8" stroke-width="2"/>
+          <!-- Splitter 2 boxes -->
+          <rect x="45" y="165" width="70" height="30" rx="6" fill="#28a745"/>
+          <text x="80" y="185" text-anchor="middle" fill="#fff" font-size="9" font-family="Segoe UI">Сплит. 1:4</text>
+          <rect x="150" y="165" width="70" height="30" rx="6" fill="#28a745"/>
+          <text x="185" y="185" text-anchor="middle" fill="#fff" font-size="9" font-family="Segoe UI">Сплит. 1:4</text>
+          <rect x="280" y="165" width="70" height="30" rx="6" fill="#28a745"/>
+          <text x="315" y="185" text-anchor="middle" fill="#fff" font-size="9" font-family="Segoe UI">Сплит. 1:4</text>
+          <rect x="385" y="165" width="70" height="30" rx="6" fill="#28a745"/>
+          <text x="420" y="185" text-anchor="middle" fill="#fff" font-size="9" font-family="Segoe UI">Сплит. 1:4</text>
+          <!-- ONT dots -->
+          <circle cx="55" cy="240" r="10" fill="#0057A8"/><text x="55" y="244" text-anchor="middle" fill="#fff" font-size="7" font-family="Segoe UI">ONT</text>
+          <circle cx="75" cy="240" r="10" fill="#0057A8"/><text x="75" y="244" text-anchor="middle" fill="#fff" font-size="7" font-family="Segoe UI">ONT</text>
+          <circle cx="95" cy="240" r="10" fill="#0057A8"/><text x="95" y="244" text-anchor="middle" fill="#fff" font-size="7" font-family="Segoe UI">ONT</text>
+          <circle cx="115" cy="240" r="10" fill="#0057A8"/><text x="115" y="244" text-anchor="middle" fill="#fff" font-size="7" font-family="Segoe UI">ONT</text>
+          <line x1="80" y1="195" x2="80" y2="228" stroke="#6c757d" stroke-width="1.5"/>
+          <text x="250" y="270" text-anchor="middle" fill="#495057" font-size="10" font-family="Segoe UI">Итого: 1 PON-порт × 4 × 4 = 16 абонентов (пример 1:4×1:4)</text>
+        </svg>
+      </div>
+      <div class="alert alert-success" style="margin-top:12px">
+        <strong>PON-дерево</strong> — уникальная пассивная архитектура GPON. Сплиттеры не требуют питания, не имеют движущихся частей, практически не ломаются. Одно волокно от OLT через несколько уровней сплиттеров обслуживает десятки абонентов.
+      </div>
+    </div>
+  </div>
+
+  <h3>Иерархия сети Казахтелеком</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Уровень</th><th>Название</th><th>Оборудование</th><th>Протоколы</th></tr>
+      <tr><td>1</td><td>Backbone (Магистраль)</td><td>DWDM-системы, ROADM</td><td>DWDM, OTN, SDH</td></tr>
+      <tr><td>2</td><td>Metro Core</td><td>Маршрутизаторы Cisco ASR, Huawei NE</td><td>IP/MPLS, BGP, OSPF</td></tr>
+      <tr><td>3</td><td>Aggregation (Агрегация)</td><td>Коммутаторы L3 (10G/100G)</td><td>OSPF, ISIS, VLAN</td></tr>
+      <tr><td>4</td><td>Access (Доступ)</td><td>OLT, DSLAM, L2-свитчи</td><td>GPON, xDSL, Ethernet</td></tr>
+      <tr><td>5</td><td>CPE (Клиент)</td><td>ONT, роутер, STB</td><td>PPPoE, DHCP, TR-069</td></tr>
+    </table>
+  </div>
+
+  <h3>Международные каналы КТ</h3>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🇷🇺</div><h4>Россия</h4><p>Стык с Ростелеком через Петропавловск и Уральск. Основные IX: MSK-IX, DATAIX.</p></div>
+    <div class="card"><div class="card-icon">🇨🇳</div><h4>Китай</h4><p>Подключение через Алматы — Хоргос — China Telecom/Unicom. Транзит в Китай и ЮВА.</p></div>
+    <div class="card"><div class="card-icon">🌐</div><h4>Центральная Азия</h4><p>Соединение с Узбекистаном, Кыргызстаном, Таджикистаном через Бишкек и Ташкент.</p></div>
+    <div class="card"><div class="card-icon">🌍</div><h4>Европа</h4><p>Транзит через Россию и Иран. КТ — член LINX (London Internet Exchange) для пиринга.</p></div>
+  </div>
+
+  <h3>Видеоуроки</h3>
+  <div class="videos">
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=zbqrNg4C98k')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/zbqrNg4C98k/hqdefault.jpg" alt="Топологии" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Топологии компьютерных сетей</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=PdqMKkFOSkk')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/PdqMKkFOSkk/hqdefault.jpg" alt="MPLS" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>Протокол MPLS — принцип работы</h4><span>▶ YouTube</span></div>
+    </div>
+    <div class="video-card" onclick="openVideo('https://www.youtube.com/watch?v=tRZ8hVIKMoY')">
+      <div class="video-thumb"><img src="https://img.youtube.com/vi/tRZ8hVIKMoY/hqdefault.jpg" alt="DWDM" loading="lazy"><div class="play-btn"><svg viewBox="0 0 68 48"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.8.7 34 .7 34 .7S12.2.7 7.4 1.7C4.6 2.5 2.3 4.8 1.5 7.7.7 12.4.7 24 .7 24s0 11.6.8 16.3c.8 2.9 3 5.2 5.9 6C12.2 47.3 34 47.3 34 47.3s21.8 0 26.6-1c2.9-.8 5.1-3.1 5.9-6C67.3 35.6 67.3 24 67.3 24s0-11.6-.8-16.3z" fill="red"/><path d="M27 33l18-9-18-9v18z" fill="#fff"/></svg></div></div>
+      <div class="video-info"><h4>DWDM — технология мультиплексирования</h4><span>▶ YouTube</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== СЛОВАРЬ ===================== -->
+<div class="chapter" id="glossary">
+  <div class="chapter-header">
+    <div class="chapter-num" style="background:var(--orange)">📖</div>
+    <h2>Словарь терминов</h2>
+  </div>
+  <p>Ключевые термины телекоммуникационной отрасли, используемые в работе Казахтелеком.</p>
+  <div class="glossary-grid">
+    <div class="gloss-item"><h4>ВОЛС</h4><div class="full">Волоконно-оптическая линия связи</div><p>Линия связи, построенная на основе оптического волокна. Основная среда передачи данных в сетях КТ.</p></div>
+    <div class="gloss-item"><h4>ГНБ</h4><div class="full">Горизонтально-направленное бурение</div><p>Метод бестраншейной прокладки кабеля под дорогами, реками и другими препятствиями.</p></div>
+    <div class="gloss-item"><h4>GPON</h4><div class="full">Gigabit Passive Optical Network</div><p>Технология пассивных оптических сетей. Скорость до 2,5 Гбит/с вниз. Основа FTTH-сетей КТ.</p></div>
+    <div class="gloss-item"><h4>OLT</h4><div class="full">Optical Line Terminal</div><p>Оборудование на АТС, управляющее GPON-сетью. Один PON-порт обслуживает до 64–128 абонентов.</p></div>
+    <div class="gloss-item"><h4>ONT</h4><div class="full">Optical Network Terminal</div><p>Оптический терминал у абонента. Преобразует оптический сигнал в Ethernet, Wi-Fi, телефонию.</p></div>
+    <div class="gloss-item"><h4>OTDR</h4><div class="full">Optical Time Domain Reflectometer</div><p>Рефлектометр — прибор для измерения затухания, обнаружения обрывов и сварных соединений в волокне.</p></div>
+    <div class="gloss-item"><h4>DWDM</h4><div class="full">Dense Wavelength Division Multiplexing</div><p>Технология плотного мультиплексирования по длинам волн. Позволяет передавать 40–96 каналов по одному волокну на скорости 100+ Гбит/с каждый.</p></div>
+    <div class="gloss-item"><h4>BGP</h4><div class="full">Border Gateway Protocol</div><p>Протокол межсетевой маршрутизации. Используется для обмена маршрутами между автономными системами (AS) в интернете.</p></div>
+    <div class="gloss-item"><h4>BRAS</h4><div class="full">Broadband Remote Access Server</div><p>Сервер широкополосного удалённого доступа. Управляет PPPoE-сессиями абонентов, применяет политики QoS и биллинга.</p></div>
+    <div class="gloss-item"><h4>CPE</h4><div class="full">Customer Premises Equipment</div><p>Оборудование на стороне клиента: ONT, роутер, приставка IPTV (STB). Управляется через протокол TR-069.</p></div>
+    <div class="gloss-item"><h4>ЦОД</h4><div class="full">Центр обработки данных</div><p>Дата-центр с серверами, СХД, сетевым оборудованием. КТ эксплуатирует несколько ЦОД в Алматы и Астане.</p></div>
+    <div class="gloss-item"><h4>ОРШ</h4><div class="full">Оптический распределительный шкаф</div><p>Уличный шкаф, в котором размещаются сплиттеры GPON и боксы для хранения запасов кабеля и муфт.</p></div>
+    <div class="gloss-item"><h4>СКС</h4><div class="full">Структурированная кабельная система</div><p>Стандартизированная система кабельных коммуникаций внутри здания (UTP Cat5e/6, оптика, кабель-каналы, патч-панели).</p></div>
+    <div class="gloss-item"><h4>SFP</h4><div class="full">Small Form-factor Pluggable</div><p>Сменный трансивер для оптических и медных портов коммутаторов. Форм-факторы: SFP (1G), SFP+ (10G), QSFP28 (100G).</p></div>
+    <div class="gloss-item"><h4>PoE</h4><div class="full">Power over Ethernet</div><p>Подача электропитания по кабелю витой пары одновременно с данными. Стандарты: 802.3af (15 Вт), 802.3at (30 Вт), 802.3bt (90 Вт).</p></div>
+    <div class="gloss-item"><h4>ONVIF</h4><div class="full">Open Network Video Interface Forum</div><p>Открытый стандарт для IP-видеонаблюдения, обеспечивающий совместимость камер и NVR разных производителей.</p></div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong>КТ Академия</strong> — Обучающий портал АО «Казахтелеком»<br>
+  <span style="font-size:.8rem;opacity:.7">Версия 1.0 · Июнь 2025 · Отдел развития персонала</span><br>
+  <span style="font-size:.75rem;opacity:.55;margin-top:6px;display:block">При использовании материалов ссылка на источник обязательна</span>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', function() {
+  var d = document.documentElement;
+  var scrolled = d.scrollTop || document.body.scrollTop;
+  var total = d.scrollHeight - d.clientHeight;
+  document.getElementById('progress-bar').style.width = (scrolled / total * 100) + '%';
+});
+
+// Nav active highlight
+var sections = document.querySelectorAll('.chapter');
+var navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', function() {
+  var pos = window.scrollY + 80;
+  sections.forEach(function(s) {
+    var top = s.offsetTop, bot = top + s.offsetHeight;
+    if (pos >= top && pos < bot) {
+      navLinks.forEach(function(l) { l.classList.remove('active'); });
+      var link = document.querySelector('.nav-link[href="#' + s.id + '"]');
+      if (link) link.classList.add('active');
+    }
+  });
+});
+
+// Open video in new tab
+function openVideo(url) { window.open(url, '_blank', 'noopener'); }
+
+// Infographic details
+function showInfo(prefix, key, title, text) {
+  var btns = document.querySelectorAll('[onclick^="showInfo(\'' + prefix + '\'"]');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+  var detail = document.getElementById(prefix + '-detail');
+  detail.querySelector('#' + prefix + '-detail-title').textContent = title;
+  detail.querySelector('#' + prefix + '-detail-text').textContent = text;
+  detail.classList.add('show');
+}
+
+// Tabs
+function showTab(group, name) {
+  var contents = document.querySelectorAll('[id^="' + group + '-"]');
+  contents.forEach(function(c) { c.classList.remove('active'); });
+  document.getElementById(group + '-' + name).classList.add('active');
+  var btns = event.currentTarget.parentElement.querySelectorAll('.tab-btn');
+  btns.forEach(function(b) { b.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+}
+
+// Quiz
+function checkQuiz(quizId, answers) {
+  var quiz = document.getElementById(quizId);
+  var total = Object.keys(answers).length;
+  var correct = 0;
+  quiz.querySelectorAll('.quiz-option').forEach(function(opt) {
+    opt.classList.remove('correct', 'wrong');
+  });
+  Object.keys(answers).forEach(function(q) {
+    var selected = quiz.querySelector('input[name="' + q + '"]:checked');
+    var allOpts = quiz.querySelectorAll('input[name="' + q + '"]');
+    allOpts.forEach(function(inp) {
+      var label = inp.parentElement;
+      if (inp.value === answers[q]) label.classList.add('correct');
+      else if (inp.checked && inp.value !== answers[q]) label.classList.add('wrong');
+    });
+    if (selected && selected.value === answers[q]) correct++;
+  });
+  var result = document.getElementById(quizId + '-result');
+  var pct = Math.round(correct / total * 100);
+  if (pct >= 67) {
+    result.className = 'quiz-result show pass';
+    result.innerHTML = '✅ Отлично! ' + correct + ' из ' + total + ' ответов верно (' + pct + '%). Вы готовы к следующей главе!';
+  } else {
+    result.className = 'quiz-result show fail';
+    result.innerHTML = '❌ ' + correct + ' из ' + total + ' ответов верно (' + pct + '%). Повторите материал главы и попробуйте ещё раз.';
+  }
+  quiz.querySelector('.quiz-btn').disabled = true;
+  result.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
